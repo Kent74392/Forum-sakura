@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f13">
+  <title>Sakura Mobile RP — Форум</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Splash -->
+    <div id="splash" class="splash">
+      <div class="splash-logo">
+        <div class="sakura-icon">🌸</div>
+        <div class="splash-title">Sakura Mobile RP</div>
+        <div class="splash-sub">Форум проекта</div>
+      </div>
+      <div class="splash-loader"></div>
+    </div>
+
+    <!-- Main Layout -->
+    <div id="main" class="main hidden">
+      <!-- Header -->
+      <header class="header" id="header">
+        <button class="btn-icon back-btn hidden" id="backBtn" aria-label="Назад">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="header-title" id="headerTitle">Sakura Forum</div>
+        <button class="btn-icon" id="searchBtn" aria-label="Поиск">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-wrapper">
+        <div class="screens" id="screens">
+          <!-- Home Screen -->
+          <section class="screen active" id="screen-home" data-screen="home">
+            <div class="home-greeting" id="homeGreeting">
+              <div class="avatar" id="userAvatar">?</div>
+              <div class="greeting-text">
+                <div class="hello">Привет,</div>
+                <div class="uname" id="userName">Игрок</div>
+              </div>
+              <div class="role-badge" id="userRoleBadge">[Игрок]</div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="qa-btn" data-action="create-complaint">
+                <span class="qa-icon">⚠️</span>
+                <span>Жалоба</span>
+              </button>
+              <button class="qa-btn" data-action="create-application">
+                <span class="qa-icon">📝</span>
+                <span>Заявление</span>
+              </button>
+              <button class="qa-btn" data-action="rules">
+                <span class="qa-icon">📜</span>
+                <span>Правила</span>
+              </button>
+              <button class="qa-btn" data-action="help">
+                <span class="qa-icon">❓</span>
+                <span>Помощь</span>
+              </button>
+            </div>
+
+            <div class="section-block">
+              <div class="section-head">
+                <h2>Новости</h2>
+                <button class="link-btn" data-nav="news">Все</button>
+              </div>
+              <div class="news-list" id="newsList"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-head">
+                <h2>Последние темы</h2>
+              </div>
+              <div class="topics-list" id="recentTopics"></div>
+            </div>
+          </section>
+
+          <!-- Categories / Forum Structure -->
+          <section class="screen" id="screen-forum" data-screen="forum">
+            <div class="forum-nav" id="forumNav"></div>
+          </section>
+
+          <!-- Category View -->
+          <section class="screen" id="screen-category" data-screen="category">
+            <div class="category-header" id="categoryHeader"></div>
+            <div class="filters-bar" id="filtersBar">
+              <select id="statusFilter">
+                <option value="all">Все статусы</option>
+                <option value="open">Открыта</option>
+                <option value="in_progress">На рассмотрении</option>
+                <option value="need_proof">Доп. доказательства</option>
+                <option value="resolved">Решена</option>
+                <option value="rejected">Отклонена</option>
+                <option value="closed">Закрыта</option>
+                <option value="overdue">Просрочена</option>
+              </select>
+              <select id="serverFilter">
+                <option value="all">Все сервера</option>
+                <option value="1">Сервер 1</option>
+                <option value="2">Сервер 2</option>
+                <option value="3">Сервер 3</option>
+                <option value="4">Сервер 4</option>
+              </select>
+            </div>
+            <div class="topics-list" id="categoryTopics"></div>
+            <button class="fab" id="fabCreate" aria-label="Создать тему">+</button>
+          </section>
+
+          <!-- Topic View -->
+          <section class="screen" id="screen-topic" data-screen="topic">
+            <div class="topic-full" id="topicFull"></div>
+          </section>
+
+          <!-- Create Topic -->
+          <section class="screen" id="screen-create" data-screen="create">
+            <div class="create-form-wrap" id="createFormWrap"></div>
+          </section>
+
+          <!-- Profile -->
+          <section class="screen" id="screen-profile" data-screen="profile">
+            <div class="profile-card" id="profileCard"></div>
+          </section>
+
+          <!-- Admin Panel -->
+          <section class="screen" id="screen-admin" data-screen="admin">
+            <div class="admin-stats" id="adminStats"></div>
+            <div class="admin-filters">
+              <select id="adminStatusFilter">
+                <option value="all">Все</option>
+                <option value="open">Открытые</option>
+                <option value="in_progress">В работе</option>
+                <option value="overdue">Просроченные</option>
+              </select>
+              <select id="adminTypeFilter">
+                <option value="all">Все типы</option>
+                <option value="complaint_player">На игроков</option>
+                <option value="complaint_admin">На админов</option>
+                <option value="application">Заявления</option>
+              </select>
+            </div>
+            <div class="topics-list" id="adminTopics"></div>
+          </section>
+
+          <!-- Rules / Content -->
+          <section class="screen" id="screen-content" data-screen="content">
+            <div class="content-page" id="contentPage"></div>
+          </section>
+
+          <!-- Search -->
+          <section class="screen" id="screen-search" data-screen="search">
+            <div class="search-box">
+              <input type="search" id="searchInput" placeholder="Поиск по темам..." autocomplete="off">
+            </div>
+            <div class="topics-list" id="searchResults"></div>
+          </section>
+
+          <!-- Notifications -->
+          <section class="screen" id="screen-notifs" data-screen="notifs">
+            <div class="notifs-list" id="notifsList"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Bottom Tab Bar -->
+      <nav class="tabbar" id="tabbar">
+        <button class="tab active" data-tab="home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="tab" data-tab="forum">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Форум</span>
+        </button>
+        <button class="tab" data-tab="create-quick">
+          <div class="tab-create">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <button class="tab" data-tab="notifs">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Уведомл.</span>
+          <span class="badge hidden" id="notifBadge">0</span>
+        </button>
+        <button class="tab" data-tab="profile">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Профиль</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Modals / Bottom Sheets -->
+    <div class="overlay hidden" id="overlay"></div>
+    <div class="bottom-sheet hidden" id="bottomSheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-content" id="sheetContent"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
